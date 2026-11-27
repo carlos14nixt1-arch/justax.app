@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Justax · Muy pronto</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:500 800;font-display:swap;src:url(letra/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Inter Tight';font-weight:500 800;font-display:swap;src:url(letra/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(letra/hanken-grotesk-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(letra/hanken-grotesk-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(letra/hanken-grotesk-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(letra/hanken-grotesk-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--noche:#13294F;--fondo:#2563EB;--vivo:#3B82F6;--niebla:#F3F6FC;--texto:#EAF1FF;--suave:#CFE0FF;--error:#FFE4E4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);color:#fff}
+body{font-family:'Inter Tight',system-ui,-apple-system,sans-serif;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;
+ background:radial-gradient(70vmax 55vmax at 50% 42%,#3B82F6 0%,var(--fondo) 72%)}
+/* arriba */
+header{display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) 20px 0}
+.marca{display:flex;align-items:center;gap:9px;font-family:'Hanken Grotesk','Inter Tight',system-ui,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.marca svg{width:30px;height:30px;border-radius:8px;background:#fff}
+.privado{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:7px 11px;border-radius:999px}
+/* centro: el titular enorme y la contraseña pequeña en medio */
+main{position:relative;display:grid;place-items:center;align-content:center;gap:0;padding:0 16px;text-align:center}
+h1{margin:0;font-family:'Hanken Grotesk','Inter Tight',system-ui,sans-serif;font-weight:800;line-height:.82;letter-spacing:-.06em;font-size:clamp(84px,27vw,260px);text-transform:none}
+h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px #fff}
+.lema{margin:22px 0 26px;font-size:clamp(15px,4vw,19px);color:var(--texto);font-weight:500}
+form{position:relative;width:min(300px,100%)}
+.caja{position:relative;z-index:2;display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px;box-shadow:0 14px 40px rgba(12,28,56,.35)}
+.campo{position:relative;flex:1;min-width:0}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{display:block;width:100%;background:transparent;border:0;font:700 18px/1 'Inter Tight',system-ui,sans-serif;padding:13px 50px;text-align:center;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}
+.estrellas{position:absolute;inset:0;padding:0 50px;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--noche);font:800 26px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:5px;overflow:hidden;white-space:nowrap}
+.estrellas.vacio{color:#B4C3DF}
+.estrellas i{display:inline-block;font-style:normal}
+/* al tocar la caja, los asteriscos se ponen en negro y hacen la ola (Carlos, 27-11-2026) */
+.caja:focus-within .estrellas,.caja:focus-within .estrellas.vacio{color:#0B1A33}
+.caja:focus-within .estrellas i{animation:ola 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * .09s)}
+@keyframes ola{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+input:focus{outline:none}
+.caja:focus-within{box-shadow:0 0 0 4px rgba(255,255,255,.45),0 14px 40px rgba(12,28,56,.35)}
+button{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:50%;background:var(--noche);color:#fff;display:grid;place-items:center;cursor:pointer}
+button svg{width:20px;height:20px}
+button:hover{background:var(--vivo)}
+button:focus-visible{outline:3px solid var(--vivo);outline-offset:2px}
+button[disabled]{opacity:.55;cursor:progress}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--error);font-weight:700}
+.pie{margin:4px 0 0;font-size:13px;color:var(--suave)}
+.tiembla{animation:tiembla .42s}
+@keyframes tiembla{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* el perezoso asoma por detrás de la contraseña y dice que no con el dedo */
+.ventana{position:absolute;z-index:1;left:-40px;right:-40px;bottom:calc(100% - 6px);height:230px;overflow:hidden;pointer-events:none}
+.perezoso{position:absolute;left:50%;margin-left:-64px;bottom:0;width:128px;transform:translateY(104%);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.perezoso.sale{transform:translateY(20%)}
+.perezoso svg{display:block;width:100%;height:auto;overflow:visible}
+.brazo{transform-origin:139px 152px}
+.perezoso.sale .brazo{animation:dedo .5s ease-in-out .35s 4 alternate}
+@keyframes dedo{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.cabeza{transform-origin:100px 120px}
+.perezoso.sale .cabeza{animation:cabeza 1s ease-in-out .35s 2}
+@keyframes cabeza{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.bocadillo{position:absolute;left:100%;bottom:62%;margin-left:-14px;background:#fff;color:var(--noche);font-weight:800;font-size:14px;padding:8px 12px;border-radius:14px 14px 14px 4px;width:max-content;max-width:150px;text-align:left;line-height:1.25;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:.25s .3s}
+.perezoso.sale .bocadillo{opacity:1;transform:none}
+/* abajo: cinta que corre */
+.cinta{background:var(--noche);color:#fff;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+.cinta div{display:inline-block;animation:corre 26s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* el corto, a pantalla completa sobre el azul */
+.corto{position:fixed;inset:0;z-index:50;background:var(--hondo,#0C1C38);display:grid;place-items:center;padding:16px}
+.corto [hidden]{display:none!important}
+.corto-caja{position:relative;width:min(100%,960px)}
+.corto video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.corto-carga{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#fff;font-weight:700;pointer-events:none}
+.corto-ver{position:absolute;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#fff;color:var(--noche);font-family:inherit;font-weight:800;font-size:18px;line-height:1;padding:16px 24px;cursor:pointer;width:auto;height:auto}
+.corto-saltar{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;left:auto;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1;padding:10px 16px;cursor:pointer;width:auto;height:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="26" width="60" height="10" rx="5" fill="#13294F"/><rect x="45" y="26" width="10" height="44" rx="5" fill="#13294F"/><rect x="20" y="48" width="21" height="10" rx="5" fill="#3B82F6"/><rect x="59" y="48" width="21" height="10" rx="5" fill="#3B82F6"/><rect x="33" y="64" width="34" height="10" rx="5" fill="#13294F"/></svg>Justax</div>
+  <span class="privado">Acceso privado</span>
+</header>
+<main>
+  <h1>Muy<span class="l2">pronto.</span></h1>
+  <p class="lema">Tu renta, con la ley al lado.</p>
+  <form id="f" autocomplete="off">
+    <div class="ventana" aria-hidden="true"><div class="perezoso" id="perezoso">
+      <div class="bocadillo" id="bocadillo">Esa no es.</div>
+      <svg viewBox="0 0 200 220">
+        <!-- bata azul -->
+        <path d="M40 220 C40 170 62 148 100 148 C138 148 160 170 160 220 Z" fill="#13294F"/>
+        <path d="M100 150 L80 220 M100 150 L120 220" stroke="#3B82F6" stroke-width="7" stroke-linecap="round"/>
+        <path d="M86 150 Q100 176 114 150" fill="#F2DFC6"/>
+        <!-- brazo con el dedo -->
+        <g class="brazo">
+          <path d="M139 152 C150 140 156 120 156 98" stroke="#13294F" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <circle cx="156" cy="88" r="13" fill="#A97C55"/>
+          <rect x="150" y="42" width="12" height="44" rx="6" fill="#F2DFC6"/>
+          <path d="M151 47 Q156 32 161 47 Z" fill="#5B3A25"/>
+        </g>
+        <!-- cabeza -->
+        <g class="cabeza">
+          <circle cx="100" cy="92" r="58" fill="#A97C55"/>
+          <path d="M84 38 Q92 24 100 36 Q108 22 116 38" fill="#A97C55"/>
+          <ellipse cx="100" cy="100" rx="46" ry="38" fill="#F2DFC6"/>
+          <ellipse cx="78" cy="94" rx="17" ry="9" transform="rotate(22 78 94)" fill="#5B3A25"/>
+          <ellipse cx="122" cy="94" rx="17" ry="9" transform="rotate(-22 122 94)" fill="#5B3A25"/>
+          <circle cx="80" cy="92" r="5" fill="#0B1A33"/><circle cx="120" cy="92" r="5" fill="#0B1A33"/>
+          <circle cx="81.6" cy="90.4" r="1.6" fill="#fff"/><circle cx="121.6" cy="90.4" r="1.6" fill="#fff"/>
+          <path d="M72 86 Q80 81 88 86 L88 89 Q80 85 72 89 Z" fill="#5B3A25"/>
+          <path d="M112 86 Q120 81 128 86 L128 89 Q120 85 112 89 Z" fill="#5B3A25"/>
+          <path d="M70 74 L88 79" stroke="#3B2416" stroke-width="4" stroke-linecap="round"/>
+          <path d="M130 74 L112 79" stroke="#3B2416" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="100" cy="106" rx="8" ry="5.5" fill="#3B2416"/>
+          <path d="M90 120 Q100 115 110 120" stroke="#3B2416" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+    </div></div>
+    <div class="caja" id="caja">
+      <label for="clave">Contraseña</label>
+      <div class="campo"><input id="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><span class="estrellas vacio" id="estrellas" aria-hidden="true"></span></div>
+      <button id="entrar" type="submit" aria-label="Entrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="pie">Solo familia y amigos. Pide la contraseña a quien te mandó el enlace.</p>
+</main>
+<div class="cinta" aria-hidden="true"><div>Muy pronto ✦ Tu renta, con la ley al lado ✦ Solo familia y amigos ✦ Renta 2026 ✦ Muy pronto ✦ Tu renta, con la ley al lado ✦ Solo familia y amigos ✦ Renta 2026 ✦&nbsp;</div></div>
+<script>
+// Cifrado: AES-GCM con clave derivada por PBKDF2-SHA256. Sin la contraseña buena, el contenido no se puede leer.
+const CIFRADO = {"iteraciones":600000,"sal":"zbpIgpFGskhsO6pjp0xwHA==","iv":"+qgabnV1KBhYsttX","datos":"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"};
+const MENSAJES = ['Esa no es.', 'Que no, que no.', 'Tampoco.', 'Ni por asomo.', 'Pídesela a quien te mandó el enlace.'];
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let fallos = 0, ocultar;
+const pinta = () => { const n = [...$('clave').value].length, e = $('estrellas'); e.innerHTML = Array.from({ length: n ? Math.min(n, 12) : 6 }, (_, i) => '<i style="--i:' + i + '">*</i>').join(''); e.classList.toggle('vacio', !n); };
+pinta();
+$('clave').addEventListener('input', pinta);
+
+async function clave(pass, sal) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sal, iterations: CIFRADO.iteraciones, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function abre(k, conContrasena) {
+  const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(CIFRADO.iv) }, k, b64(CIFRADO.datos));
+  // La clave (no la contraseña) se guarda solo en esta pestaña, para pasar de una página a otra sin volver a pedirla
+  try { sessionStorage.setItem('justax-clave-' + CIFRADO.sal, JSON.stringify(Array.from(new Uint8Array(await crypto.subtle.exportKey('raw', k))))); } catch (e) {}
+  const html = new TextDecoder().decode(claro);
+  if (conContrasena && CIFRADO.intro) return corto(k, html);
+  escribe(html);
+}
+function escribe(html) { document.open(); document.write(html); document.close(); }
+// El corto de la portada: sale justo después de poner bien la contraseña. Va cifrado como las páginas.
+async function corto(k, html) {
+  const capa = document.createElement('div'); capa.className = 'corto';
+  capa.innerHTML = '<div class="corto-caja"><video id="video" playsinline controls preload="auto" aria-label="Justi contra Hacienda-bot, el corto de Justax"></video>' +
+    '<button type="button" class="corto-ver" id="ver" hidden>▶ Ver el corto</button><p class="corto-carga" id="carga" role="status">Cargando el corto…</p></div>' +
+    '<button type="button" class="corto-saltar" id="saltar">Saltar</button>';
+  document.body.appendChild(capa);
+  let fuera = false; const sigue = () => { if (!fuera) { fuera = true; escribe(html); } };
+  $('saltar').addEventListener('click', sigue); $('saltar').focus();
+  try {
+    const bruto = new Uint8Array(await (await fetch(CIFRADO.intro)).arrayBuffer());
+    const mp4 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bruto.slice(0, 12) }, k, bruto.slice(12));
+    const v = $('video'); v.src = URL.createObjectURL(new Blob([mp4], { type: 'video/mp4' }));
+    v.addEventListener('ended', sigue); $('carga').hidden = true;
+    try { await v.play(); } catch (e) { $('ver').hidden = false; $('ver').onclick = () => { $('ver').hidden = true; v.play(); }; }
+  } catch (e) { sigue(); }   // si el corto no carga, se entra a la web igual
+}
+function no() {
+  fallos++;
+  const p = $('perezoso'), c = $('caja');
+  $('bocadillo').textContent = MENSAJES[Math.min(fallos - 1, MENSAJES.length - 1)];
+  $('msg').textContent = 'Contraseña incorrecta.';
+  p.classList.remove('sale'); void p.offsetWidth; p.classList.add('sale');
+  c.classList.remove('tiembla'); void c.offsetWidth; c.classList.add('tiembla');
+  clearTimeout(ocultar); ocultar = setTimeout(() => p.classList.remove('sale'), 3400);
+  $('clave').value = ''; pinta(); $('clave').focus();
+}
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pass = $('clave').value;
+  if (!pass) return;
+  $('entrar').disabled = true; $('entrar').setAttribute('aria-label','Comprobando');
+  try { await abre(await clave(pass, b64(CIFRADO.sal)), true); }
+  catch (err) { no(); }
+  finally { if ($('entrar')) { $('entrar').disabled = false; $('entrar').setAttribute('aria-label','Entrar'); } }
+});
+// Si ya entró en esta pestaña, no se vuelve a pedir (cuando la página ha terminado de cargar)
+const auto = async () => {
+  try {
+    const g = JSON.parse(sessionStorage.getItem('justax-clave-' + CIFRADO.sal) || 'null');
+    if (g) await abre(await crypto.subtle.importKey('raw', new Uint8Array(g), 'AES-GCM', true, ['decrypt']));
+  } catch (e) {}
+  if ($('clave')) $('clave').focus();
+};
+// Mientras se comprueba una clave guardada, no se enseña la pantalla, para que no parpadee
+try { if (sessionStorage.getItem('justax-clave-' + CIFRADO.sal)) document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+const empieza = () => auto().finally(() => { document.documentElement.style.visibility = ''; });
+if (document.readyState === 'complete') empieza(); else addEventListener('load', empieza);
+</script>
+</body>
+</html>
